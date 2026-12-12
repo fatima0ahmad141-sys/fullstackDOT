@@ -1,1 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HW1</title>
+  <style>
+  
+* {
+  box-sizing: border-box;
+}
 
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: darkblue;
+  border: 3px solid lightblue;
+  margin: 20px;
+  border-radius:18px;
+
+}
+
+form {
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid lightblue;
+  border-radius: 4px;
+  color: darkblue;
+  font: inherit;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="tel"]:hover,
+input[type="date"]:hover,
+select:hover {
+  border-color: lightblue;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+select:focus {
+  outline: 2px solid lightblue;
+  outline-offset: 1px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: darkblue;
+}
+
+label[for="emailContact"],
+label[for="phoneContact"],
+label[for="terms"] {
+  display: inline;
+}
+
+
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 15px;
+  padding: 0;
+  border: 0;
+}
+
+.contact-method legend {
+  margin-bottom: 8px;
+}
+
+.contact-method label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+} 
+
+
+button {
+  background-color: lightblue;
+  border: none;
+  cursor: pointer;
+  border-radius: 18px;
+}
+
+button:hover {
+  background-color: #87ceeb;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+    </style>
+
+
+</head>
+<body>
+  <form>
+    <h1>create your account</h1>
+    <label for="fullname">Full Name:</label>
+    <input type="text" id="fullname" name="fullname"><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"><br><br>
+
+    
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" name="phone"><br><br>
+
+
+    
+    <label for="birthdate">Birth Date:</label>
+    <input type="date" id="birthdate" name="birthdate"><br><br>
+
+
+    
+    <label for="country">Country:</label>
+    <select id="country" name="country">
+  <option value="" disabled selected>Choose a country</option>
+      <option value="afghanistan">Afghanistan</option>
+      <option value="albania">Albania</option>
+      <option value="algeria">Algeria</option>
+      <option value="andorra">Andorra</option>
+      <option value="angola">Angola</option>
+      <option value="antigua-and-barbuda">Antigua and Barbuda</option>
+      <option value="argentina">Argentina</option>
+      <option value="armenia">Armenia</option>
+      <option value="australia">Australia</option>
+      <option value="austria">Austria</option>
+      <option value="azerbaijan">Azerbaijan</option>
+      <option value="bahamas">Bahamas</option>
+      <option value="bahrain">Bahrain</option>
+      <option value="bangladesh">Bangladesh</option>
+      <option value="barbados">Barbados</option>
+      <option value="belarus">Belarus</option>
+      <option value="belgium">Belgium</option>
+      <option value="belize">Belize</option>
+      <option value="benin">Benin</option>
+      <option value="bhutan">Bhutan</option>
+      <option value="bolivia">Bolivia</option>
+      <option value="bosnia-and-herzegovina">Bosnia and Herzegovina</option>
+      <option value="botswana">Botswana</option>
+      <option value="brazil">Brazil</option>
+      <option value="brunei">Brunei</option>
+      <option value="bulgaria">Bulgaria</option>
+      <option value="burkina-faso">Burkina Faso</option>
+      <option value="burundi">Burundi</option>
+      <option value="cabo-verde">Cabo Verde</option>
+      <option value="cambodia">Cambodia</option>
+      <option value="cameroon">Cameroon</option>
+      <option value="canada">Canada</option>
+      <option value="mexico">Mexico</option>
+    </select><br><br>
+
+<fieldset class="contact-method">
+  <legend>Preferred Contact Method:</legend>
+  <label><input type="radio" name="contactMethod" value="email"> Email</label>
+  <label><input type="radio" name="contactMethod" value="phone"> Phone</label>
+</fieldset>
+
+    <input type="checkbox" id="terms" name="terms">
+    <label for="terms">I agree to the terms and conditions</label><br><br>
+
+    <button type="submit">create account</button>
+  </form>
+</body>
+</html>
