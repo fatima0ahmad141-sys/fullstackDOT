@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Flexbox Template</title>
+  <style>
+    :root {
+      --blue: #5d8ee8;
+      --ink: #4c566a;
+      --line: #eef0f3;
+      --dark: #3f4652;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      min-height: 470px;
+      color: white;
+      background:
+        linear-gradient(rgba(27, 41, 61, .55), rgba(27, 41, 61, .58)),
+        url("https://cdn.pixabay.com/photo/2015/06/19/21/24/avenue-815297_1280.jpg") center 58% / cover no-repeat;
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: rgba(255,255,255,.9);
+      text-decoration: none;
+      font-size: 10px;
+    }
+
+    .hero-content {
+      min-height: 365px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 40px;
+      line-height: 1.12;
+    }
+
+    .hero p { margin: 0 0 34px; font-size: 14px; }
+
+    .button {
+      display: inline-block;
+      padding: 14px 34px;
+      border: 0;
+      border-radius: 3px;
+      color: white;
+      background: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Main sections */
+    .section { padding: 60px 0 66px; text-align: center; }
+    .section h2 {
+      margin: 0 0 15px;
+      color: #505866;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      max-width: 850px;
+      margin: 0 auto;
+      color: #98a0aa;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 84px;
+      height: 2px;
+      margin: 27px auto 34px;
+      background: var(--blue);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gallery a:nth-child(1),
+    .gallery a:nth-child(2) { grid-column: span 3; }
+    .gallery a:nth-child(3) { grid-column: span 3; }
+    .gallery a:nth-child(4) { grid-column: span 3; }
+
+    .features { background: #fafafa; }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 46px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .feature h3 {
+      margin: 0 0 13px;
+      color: #59616d;
+      font-size: 12px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: #9aa1aa;
+      font-size: 9px;
+      line-height: 1.9;
+    }
+
+    .newsletter { padding: 62px 0 52px; }
+    .newsletter .divider { margin-bottom: 24px; }
+
+    .newsletter-form {
+      display: flex;
+      width: 650px;
+      max-width: 92%;
+      margin: 30px auto 0;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #e4e6e9;
+      border-right: 0;
+      color: #777;
+      outline: none;
+      font-size: 10px;
+    }
+
+    .newsletter-form button {
+      width: 155px;
+      height: 44px;
+      border: 0;
+      border-radius: 0;
+    }
+
+    footer {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      color: #adb5bf;
+      background: #474e59;
+      text-align: center;
+      font-size: 8px;
+      line-height: 2.2;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 700px) {
+      .hero { min-height: 350px; }
+      .nav { height: 60px; }
+      .nav-links { gap: 12px; }
+      .hero-content { min-height: 290px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { margin-bottom: 22px; }
+      .section { padding: 48px 0; }
+      .gallery { gap: 10px; }
+      .gallery img { height: 150px; }
+      .feature-list { gap: 18px; }
+    }
+
+    @media (max-width: 500px) {
+      .container { width: 90%; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 24px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery a:nth-child(n) { grid-column: span 1; }
+      .gallery img { height: 120px; }
+      .feature-list { grid-template-columns: 1fr; }
+      .newsletter-form { width: 100%; }
+      .newsletter-form button { width: 110px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="#">Website Logo</a>
+        <div class="nav-links">
+          <a href="#">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contacts</a>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>Responsive Flexbox Template</h1>
+        <p>A freebie by Tutorialzine.</p>
+        <a class="button" href="#">Download it here</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="products">
+      <div class="container">
+        <h2>Some Of Our Work</h2>
+        <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et orci aliquam, ultrices. Morbi vitae rutrum velit. Sed posuere dictum neque a tristique augue malesuada sed.</p>
+        <div class="divider"></div>
+        <div class="gallery">
+          <a href="#"><img src="https://picsum.photos/id/1018/1280/720" alt="Mountain landscape"></a>
+          <a href="#"><img src="https://picsum.photos/id/1015/1280/720" alt="Blue lake"></a>
+          <a href="#"><img src="https://picsum.photos/id/1016/1280/720" alt="Lake and mountains"></a>
+          <a href="#"><img src="https://picsum.photos/id/1036/1280/720" alt="Blue mountain range"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="about">
+      <div class="container">
+        <h2>Features And Services</h2>
+        <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et orci aliquam, ultrices. Morbi vitae rutrum velit. Sed posuere dictum neque a tristique augue malesuada sed.</p>
+        <div class="divider"></div>
+        <div class="feature-list">
+          <article class="feature">
+            <h3>Photography</h3>
+            <p>Lorem ipsum dolor sit amet.<br>consectetur adipiscing elit. Nullam et orci<br>tristique augue. Duis cursus tempor mauris.</p>
+          </article>
+          <article class="feature">
+            <h3>Web Development</h3>
+            <p>Lorem ipsum dolor sit amet.<br>consectetur adipiscing elit. Nullam et orci<br>tristique augue. Duis cursus tempor mauris.</p>
+          </article>
+          <article class="feature">
+            <h3>Content Editing</h3>
+            <p>Lorem ipsum dolor sit amet.<br>consectetur adipiscing elit. Nullam et orci<br>tristique augue. Duis cursus tempor mauris.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="container">
+        <h2>Join Our Newsletter</h2>
+        <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam et orci aliquam, ultrices. Morbi vitae rutrum velit. Sed posuere dictum neque a tristique augue malesuada sed.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Email" aria-label="Email">
+          <button class="button" type="submit">Subscribe Now</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Made by Tutorialzine. Images courtesy of Unsplash.<br>
+      © 2017. This is a template. You may not alter this.
+    </div>
+  </footer>
+</body>
+</html>

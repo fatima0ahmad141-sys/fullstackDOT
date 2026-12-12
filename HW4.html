@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HW4</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #747474;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+                url("https://cdn.pixabay.com/photo/2015/12/01/20/28/road-1072823_1280.jpg") center 48% / cover;
+        }
+
+        header h1 { margin: 0 0 12px; font-size: 30px; }
+        header p { margin: 0 0 20px; font-size: 13px; }
+        .hero-button, .gallery-button {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 2px;
+            background: #19b5ec;
+            color: #fff;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        main { padding: 35px 3.5% 30px; text-align: center; }
+        main h2 { margin-bottom: 25px; }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .gallery-item { display: block; overflow: hidden; border-radius: 3px; }
+        .gallery img {
+            display: block;
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            transition: transform .2s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.04); }
+        .gallery-button { margin-top: 12px; }
+
+        footer {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 85px;
+            align-items: start;
+            padding: 45px 11.5% 42px;
+            background: #d6d8d9;
+            border-top: 1px solid #eee;
+        }
+
+        h2 {
+            margin: 0 0 22px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .about p {
+            max-width: 510px;
+            margin: 0 0 22px;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .follow { margin-top: 20px; }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 14px;
+        }
+
+        .socials a {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #edf5f8;
+            text-decoration: none;
+        }
+
+        .socials img {
+            width: 13px;
+            height: 13px;
+            object-fit: contain;
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact h2 { margin-bottom: 19px; }
+
+        .contact label {
+            margin-bottom: 7px;
+            font-size: 11px;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid #e5e5e5;
+            border-radius: 3px;
+            background: #fff;
+            padding: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            color: #777;
+            outline: none;
+        }
+
+        .contact textarea {
+            height: 65px;
+            resize: vertical;
+        }
+
+        .contact button {
+            height: 43px;
+            border: 0;
+            border-radius: 2px;
+            background: #19b5ec;
+            color: #fff;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+            header { min-height: 260px; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .gallery img { height: 150px; }
+            footer {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 35px 8%;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    
+
+
+
+    <header>
+        <div>
+            <h1>Hey, I'm Snapshot</h1>
+            <p>A fully responsive gallery template for sharing your favorite moments.</p>
+            <a class="hero-button" href="#gallery">Continue</a>
+        </div>
+    </header>
+
+    <main id="gallery">
+        <h2>What's New</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Outdoor scenery"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Traditional architecture"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Vintage vehicle"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Tropical travel destination"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Green landscape"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=800&q=80" alt="Wildlife in nature"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mountain landscape"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80" alt="Road through a landscape"></div>
+        </div>
+        <a class="gallery-button" href="https://pixabay.com/">Full Gallery</a>
+    </main>
+
+    <footer>
+        <section class="about">
+            <h2>About Me</h2>
+            <p>Mus sed interdum nunc dictum rutrum scelerisque erat a parturient
+            condimentum potenti dapibus vestibulum condimentum per tristique porta.
+            Torquent a  consectetur, a vel ullamcorper commodo a mattis ipsum
+            class quam sed eros vestibulum quisque a eu nulla scelerisque a elementum
+            vestibulum.</p>
+
+            <p>Aliquet dolor ultricies sem rhoncus dolor ullamcorper pharetra dis
+            condimentum ullamcorper rutrum vehicula id nisi vel aptent orci litora
+            hendrerit penatibus erat ad sit. In a semper velit eleifend a viverra
+            adipiscing a phasellus urna praesent parturient integer ultrices montes
+            parturient suscipit posuere quis aenean. Parturient euismod ultricies
+            commodo arcu elementum suspendisse id dictumst at ut vestibulum conubia
+            quisque a himenaeos dictum proin dis purus integer mollis parturient eros
+            scelerisque dis libero parturient magnis.</p>
+
+            <div class="follow">
+                <h2>Follow Me</h2>
+                <div class="socials">
+                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#19b5ec" d="M18.9 7.1v.5c0 5.2-3.9 11.1-11.1 11.1-2.2 0-4.3-.6-6-1.8h.9c1.8 0 3.5-.6 4.8-1.7-1.7 0-3.1-1.1-3.6-2.6.2 0 .5.1.8.1.4 0 .7-.1 1-.1-1.8-.4-3.1-1.9-3.1-3.7.5.3 1.1.5 1.7.5-1.7-1.1-2.2-3.4-1.2-5.2 1.9 2.4 4.8 3.9 8 4.1-.1-.3-.1-.6-.1-.9 0-2.1 1.7-3.8 3.8-3.8 1.1 0 2.1.5 2.8 1.2.9-.2 1.7-.5 2.4-.9-.3.9-.9 1.6-1.7 2.1.8-.1 1.5-.3 2.2-.6-.5.8-1.1 1.5-1.9 2.1z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#19b5ec" d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v5h4v-5h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#19b5ec" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#19b5ec" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#19b5ec"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2>Get in Touch</h2>
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" placeholder="Name">
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="Email">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Message"></textarea>
+
+            <button type="submit">Send Message</button>
+        </section>
+    </footer>
+</body>
+</html>
